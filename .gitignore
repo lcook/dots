@@ -5,8 +5,11 @@ fish/config.fish
 fish/fish_frozen_key_bindings.fish
 fish/fish_variables
 ghostty/config
-hypr/colors/theme.conf
+hypr/hyprlock.conf
 hypr/hyprpaper.conf
+hypr/modules/style.lua
+hypr/monitors.conf
+hypr/monitors.lua
 hypr/workspaces.conf
 mako/config
 nvim/lazy-lock.json
