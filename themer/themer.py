@@ -12,11 +12,16 @@ def parse_arguments() -> Namespace:
     parser: ArgumentParser = argparse.ArgumentParser()
 
     _ = parser.add_argument("--config", action="store", required=True, type=str)
-    _ = parser.add_argument("--theme", action="store", required=True, type=str)
+    _ = parser.add_argument("--theme", action="store", required=False, type=str)
     _ = parser.add_argument("--list", action="store_true", required=False)
     _ = parser.add_argument("--print", action="store_true", required=False)
 
-    return parser.parse_args()
+    args: Namespace = parser.parse_args()
+    if not args.list and not args.theme:
+        parser.print_usage()
+        sys.exit(1)
+
+    return args
 
 
 class ThemeAdapter:
@@ -37,13 +42,15 @@ class ThemeAdapter:
 
     _REQUIRED_FIELDS: set[str] = {_TEMPLATE_FIELD, _OUTPUT_FIELD}
 
-    def __init__(self, filename: str, theme: str) -> None:
+    def __init__(self, filename: str, theme: str | None = None) -> None:
         self._config = configparser.RawConfigParser()
         try:
             if not self._config.read(filename):
                 raise FileNotFoundError(f"Configuration file not found: '{filename}'")
         except OSError as e:
             raise e
+        if theme is None:
+            return
         self._theme = theme
         try:
             default_keys: list[str] = [key for key in self._get_theme_section()]
@@ -61,7 +68,7 @@ class ThemeAdapter:
         return self._render_sections()
 
     @property
-    def themes(self) ->list[str]:
+    def themes(self) -> list[str]:
         return [
             section.removeprefix(self._DEFAULT_THEME_PREFIX)
             for section in self._config.sections()
