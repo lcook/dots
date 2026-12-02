@@ -29,12 +29,10 @@ Rectangle {
             iconBackground: root.color
         }
         Text {
-            id: mem
-
             color: Theme.foreground
             font.family: Theme.font
             font.pixelSize: Theme.fontSize
-            font.weight: theme.fontWeight
+            font.weight: Theme.fontWeight
             height: parent.height
             text: root.memoryTotal > 0 ? ` ${root.memoryUsed.toFixed(1)}/${root.memoryTotal.toFixed(0)} GB` : "--"
             verticalAlignment: Text.AlignVCenter
@@ -48,7 +46,7 @@ Rectangle {
             color: Theme.foreground
             font.family: Theme.font
             font.pixelSize: Theme.fontSize
-            font.weight: theme.fontWeight
+            font.weight: Theme.fontWeight
             height: parent.height
             text: root.temperature > 0 ? ` ${root.temperature}°C` : "--"
             verticalAlignment: Text.AlignVCenter

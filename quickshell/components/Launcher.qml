@@ -29,7 +29,7 @@ PanelWindow {
     property int selectedIndex: 0
 
     function close() {
-        launcher.yOffset = root.height;
+        launcher.yOffset = -root.height;
         overlay.opacity = 0;
         closeTimer.restart();
     }
@@ -55,7 +55,7 @@ PanelWindow {
         search.text = "";
         selectedIndex = 0;
         overlay.opacity = 1;
-        launcher.yOffset = root.height;
+        launcher.yOffset = -root.height;
 
         Qt.callLater(function () {
             launcher.yOffset = 0;
@@ -70,6 +70,7 @@ PanelWindow {
     WlrLayershell.aboveWindows: true
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
     WlrLayershell.layer: WlrLayer.Overlay
+    WlrLayershell.exclusionMode: ExclusionMode.Ignore
     color: "transparent"
     visible: false
 
@@ -103,7 +104,7 @@ PanelWindow {
     Item {
         id: launcher
 
-        property real yOffset: root.height
+        property real yOffset: -root.height
 
         anchors.centerIn: parent
         height: 70 + resultsContainer.height
@@ -114,6 +115,7 @@ PanelWindow {
         }
         Behavior on yOffset {
             NumberAnimation {
+                duration: 250
                 easing.type: Easing.OutCubic
             }
         }
