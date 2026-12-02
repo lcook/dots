@@ -22,9 +22,8 @@ a consistent environment across different systems.
 
 * Window manager: [hyprland](https://github.com/hyprwm/hyprland)
 * Wallpaper utility: [hyprpaper](https://github.com/hyprwm/hyprpaper)
-* Lockscreen utility: [hyprlock](https://github.com/hyprwm/hyprlock/)
-* Statusbar: [waybar](https://github.com/Alexays/waybar)
-* Application launcher: [tofi](https://github.com/philj56/tofi)
+* Lockscreen utility: [hyprlock](https://github.com/hyprwm/hyprlock)
+* Status bar/Application launcher: [quickshell](https://quickshell.org)
 * Notifications: [mako](https://github.com/emersion/mako)
 * Shell: [fish](https://github.com/fish-shell/fish-shell)
 * Terminal: [ghostty](https://github.com/ghostty-org/ghostty)

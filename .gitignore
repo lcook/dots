@@ -13,5 +13,4 @@ hypr/workspaces.conf
 mako/config
 nvim/lazy-lock.json
 nvim/spell
-tofi/config
-waybar/theme.css
+quickshell/theme/Theme.qml

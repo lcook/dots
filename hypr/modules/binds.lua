@@ -11,9 +11,9 @@ hl.bind(mainMod .. " + SHIFT + L", hl.dsp.exec_cmd("hyprlock"))
 hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd("ghostty"))
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("flatpak run net.waterfox.waterfox"))
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("flatpak run com.discordapp.Discord"))
-hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("tofi-drun --drun-launch=true"))
+hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("qs ipc call app-launcher toggle"))
 hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("hyprshot -m region --clipboard-only"))
-hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("~/dev/dots/hypr/script/tofi-themer"))
+hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("qs ipc call theme-launcher toggle"))
 
 -- Multimedia keys for volume and LCD brightness
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
