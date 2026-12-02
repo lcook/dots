@@ -13,6 +13,7 @@ def parse_arguments() -> Namespace:
 
     _ = parser.add_argument("--config", action="store", required=True, type=str)
     _ = parser.add_argument("--theme", action="store", required=True, type=str)
+    _ = parser.add_argument("--list", action="store_true", required=False)
     _ = parser.add_argument("--print", action="store_true", required=False)
 
     return parser.parse_args()
@@ -58,6 +59,14 @@ class ThemeAdapter:
     @property
     def sections(self) -> list[tuple[str, str, str]]:
         return self._render_sections()
+
+    @property
+    def themes(self) ->list[str]:
+        return [
+            section.removeprefix(self._DEFAULT_THEME_PREFIX)
+            for section in self._config.sections()
+            if section.startswith(self._DEFAULT_THEME_PREFIX)
+        ]
 
     def _render_sections(self) -> list[tuple[str, str, str]]:
         sections: list[tuple[str, str, str]] = []
@@ -105,12 +114,17 @@ def main(args: Namespace) -> None:
     try:
         sections: list[tuple[str, str, str]] = ThemeAdapter(
             args.config, args.theme
-        ).sections
+        )
     except Exception as e:
         print(e)
         sys.exit(1)
 
-    for section, filename, output in sections:
+    if args.list:
+        for theme in sections.themes:
+            print(theme)
+        return
+
+    for section, filename, output in sections.sections:
         if args.print:
             print(f"\n[{section}] {filename}\n{output}")
         else:
