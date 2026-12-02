@@ -42,14 +42,14 @@ a consistent environment across different systems.
     ```
 
 2. **Run the themer script**: After cloning the repository, you will need to run
-                              the `themer` script. This script generates several
-                              configuration files based on the theme.conf
+                              the `themer.py` Python script. This script generates
+                              several configuration files based on the theme.conf
                               configuration file. Make sure to specify the desired
                               theme name when executing the script. For example,
-                              to use the theme named `yorha`, run:
+                              to use the theme `nebula`, run:
 
     ```shell
-    ./0-themer yorha
+    ./themer.py --config theme.conf --theme nebula
     ```
 
 3. **Set up symbolic links**: The final step is to ensure that the symbolic link
@@ -57,7 +57,7 @@ a consistent environment across different systems.
                               by executing the following command:
 
     ```shell
-     ./1-symlinks
+     ./symlinks
     ```
 
 Once you have completed these steps, the `~/.config` directory
@@ -77,7 +77,7 @@ find ~/.config -type l -printf '%p -> %l\n' | grep dots
 
 #### Local changes
 
-You may notice a script named `9-housekeep` included in
+You may notice a script named `housekeep` included in
 the repository. This script is designed to perform a
 `git clean` operation, which effectively removes
 untracked files to help maintain less cluster.

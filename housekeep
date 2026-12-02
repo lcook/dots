@@ -7,11 +7,11 @@ main ()
     cat <<EOF
 $(basename "$0") [theme]
 
-Available themes: $(sed -rn 's,^\[theme-([a-zA-Z0-9]+)\],\1,p' theme.conf | tr '\n' ' ')
+Available themes: $(echo; ./themer.py --config theme.conf --list)
 EOF
     exit 0
   fi
-  _theme=$1; git clean -fdx -e "*.local" && ./0-themer "$_theme"
+  _theme=$1; git clean -fdx -e "*.local" && ./themer.py --config theme.conf --theme "$_theme"
 }
 
 main "$@"

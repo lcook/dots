@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 
-import sys
-import configparser
 import argparse
+import configparser
+import os
+import signal
+import subprocess
+import sys
 
 from argparse import ArgumentParser, Namespace
 from string import Template
@@ -138,6 +141,22 @@ def main(args: Namespace) -> None:
             with open(filename, "w") as file:
                 file.write(output)
 
+    subprocess.run(["killall", "-q", "hyprpaper"])
+    subprocess.Popen(
+        ["hyprpaper"],
+        start_new_session=True,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+
+    ghostty: subprocess.CompletedProcess[str] = subprocess.run(
+        ["pgrep", "-x", "ghostty"], capture_output=True, text=True
+    )
+    for pid in ghostty.stdout.split():
+        os.kill(int(pid), signal.SIGUSR2)
+
+    subprocess.run(["makoctl", "reload"])
+    subprocess.run(["hyprctl", "reload", "-q"])
 
 if __name__ == "__main__":
     main(parse_arguments())
