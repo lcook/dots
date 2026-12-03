@@ -141,22 +141,27 @@ def main(args: Namespace) -> None:
             with open(filename, "w") as file:
                 file.write(output)
 
-    subprocess.run(["killall", "-q", "hyprpaper"])
-    subprocess.Popen(
-        ["hyprpaper"],
-        start_new_session=True,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
+    hyprland: subprocess.CompletedProcess[str] = subprocess.run(
+        ["pgrep", "-x", "Hyprland"], capture_output=True, text=True
     )
 
-    ghostty: subprocess.CompletedProcess[str] = subprocess.run(
-        ["pgrep", "-x", "ghostty"], capture_output=True, text=True
-    )
-    for pid in ghostty.stdout.split():
-        os.kill(int(pid), signal.SIGUSR2)
+    if hyprland.stdout:
+        subprocess.run(["killall", "-q", "hyprpaper"])
+        subprocess.Popen(
+            ["hyprpaper"],
+            start_new_session=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
 
-    subprocess.run(["makoctl", "reload"])
-    subprocess.run(["hyprctl", "reload", "-q"])
+        ghostty: subprocess.CompletedProcess[str] = subprocess.run(
+            ["pgrep", "-x", "ghostty"], capture_output=True, text=True
+        )
+        for pid in ghostty.stdout.split():
+            os.kill(int(pid), signal.SIGUSR2)
+
+        subprocess.run(["makoctl", "reload"])
+        subprocess.run(["hyprctl", "reload", "-q"])
 
 if __name__ == "__main__":
     main(parse_arguments())
