@@ -1,4 +1,5 @@
 //@ pragma UseQApplication
+//@ pragma DefaultEnv QS_NO_RELOAD_POPUP=1
 
 import QtQuick
 import QtQuick.Layouts
