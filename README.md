@@ -40,7 +40,15 @@ a consistent environment across different systems.
     git clone https://github.com/lcook/dots
     ```
 
-2. **Run the themer script**: After cloning the repository, you will need to run
+2. **Set up symbolic links**: The final step is to ensure that the symbolic link
+                              are setup in `~/.config`. This can be accomplished
+                              by executing the following command:
+
+    ```shell
+     ./symlinks
+    ```
+
+3. **Run the themer script**: After cloning the repository, you will need to run
                               the `themer.py` Python script. This script generates
                               several configuration files based on the theme.conf
                               configuration file. Make sure to specify the desired
@@ -51,14 +59,6 @@ a consistent environment across different systems.
     ./themer.py --config theme.conf --theme nebula
     ```
 
-3. **Set up symbolic links**: The final step is to ensure that the symbolic link
-                              are setup in `~/.config`. This can be accomplished
-                              by executing the following command:
-
-    ```shell
-     ./symlinks
-    ```
-
 Once you have completed these steps, the `~/.config` directory
 should contain symbolic links that point to the appropriate
 configuration files in the cloned repository. The expected
@@ -66,12 +66,12 @@ output should resemble something akin to:
 
 ```shell
 find ~/.config -type l -printf '%p -> %l\n' | grep dots
-/home/lcook/.config/mako -> /home/lcook/dev/dots/mako
-/home/lcook/.config/hypr -> /home/lcook/dev/dots/hypr
-/home/lcook/.config/tofi -> /home/lcook/dev/dots/tofi
-/home/lcook/.config/waybar -> /home/lcook/dev/dots/waybar
-/home/lcook/.config/fish -> /home/lcook/dev/dots/fish
-/home/lcook/.config/ghostty -> /home/lcook/dev/dots/ghostty
+/var/home/lcook/.config/fish -> /var/home/lcook/dev/dots/fish
+/var/home/lcook/.config/ghostty -> /var/home/lcook/dev/dots/ghostty
+/var/home/lcook/.config/hypr -> /var/home/lcook/dev/dots/hypr
+/var/home/lcook/.config/mako -> /var/home/lcook/dev/dots/mako
+/var/home/lcook/.config/nvim -> /var/home/lcook/dev/dots/nvim
+/var/home/lcook/.config/quickshell -> /var/home/lcook/dev/dots/quickshell
 ```
 
 #### Local changes
